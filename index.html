@@ -280,7 +280,6 @@
         .card .server-badge img, .global-leader .server-badge img, .server-badge img { width: auto !important; height: 16px !important; max-height: 16px !important; border-radius: 0 !important; border: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; object-fit: contain !important; pointer-events: none; }
         .server-badge img[alt="desi Badge"] { transform: scale(2.0) !important; margin: 0 6px !important; }
 
-        /* PlatoX Team on Discord */
         @keyframes staffFadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -493,7 +492,6 @@
         [data-theme="light"] .calc-input-wrapper input:focus { background: rgba(0,0,0,0.05); border-color: var(--primary); }
         [data-theme="light"] .calc-input-wrapper input::placeholder { color: rgba(0,0,0,0.3); }
 
-        /* Skeleton Loaders */
         @keyframes skeletonPulse {
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
@@ -512,7 +510,6 @@
         .skel-line { height: 12px; width: 100%; }
         .skel-title { height: 18px; width: 60%; }
 
-        /* Minimal Footer */
         .site-footer {
             width: 100%;
             max-width: 700px;
@@ -1891,7 +1888,6 @@
             discordStaffData = [];
 
             cachedSheetRows.forEach((cols) => {
-                // PlatoX Team on Discord (Columns A-F)
                 if (cols.length >= 2) {
                     const sRoleRaw = cols[0] ? cols[0].trim().toLowerCase() : "";
                     const sName = cols[1] ? cols[1].trim() : "";
@@ -1916,7 +1912,6 @@
                     }
                 }
 
-                // Leaders (Columns W-AC)
                 if(cols.length >= 24) {
                     const lServer = cols[22] ? cols[22].trim().toLowerCase() : "";
                     const lName = cols[23] ? cols[23].trim() : "";
@@ -1943,7 +1938,6 @@
                     }
                 }
 
-                // Oldest Players (Columns T-V)
                 if(cols.length >= 22) {
                     const pUser = escapeHTML(cols[19] ? cols[19].trim() : "");
                     const pImg = escapeHTML(cols[20] ? cols[20].trim() : "");
