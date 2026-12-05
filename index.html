@@ -464,8 +464,6 @@
         [data-theme="light"] .video-glow-box { background: rgba(0,0,0,0.05); }
         .video-glow-box video { width: 100%; display: block; border-radius: 12px; max-height: 70vh; object-fit: cover; background: #000; }
 
-        .feedback-btn-wrapper { width: 100%; display: flex; justify-content: center; } 
-
         #toast { visibility: hidden; min-width: 200px; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); color: #fff; text-align: center; border-radius: 10px; padding: 12px 20px; position: fixed; z-index: 9999; left: 50%; bottom: 25px; transform: translateX(-50%); font-size: 14px; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 1px solid var(--primary); font-family: 'Cairo', sans-serif; font-weight:bold; transition: opacity 0.3s;}
         [data-theme="light"] #toast { background: rgba(255, 255, 255, 0.95); color: #000; }
         #toast.show { visibility: visible; bottom: calc(95px + env(safe-area-inset-bottom)); opacity: 1; }
@@ -890,19 +888,7 @@
                     <i class="fa-solid fa-circle-info custom-warning-glow" style="font-size: 24px; flex-shrink: 0;"></i>
                     <span data-i18n="be_leader_note" style="font-weight: 600;">يتم تعيين قادة جدد عند الحاجة، بحد أقصى 4 قادة لكل خادم.</span>
                 </div>
-                
-                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--glass-border);">
-                    <i class="fa-solid fa-comments pro-icon-glow" style="font-size: 26px;"></i>
-                    <h3 class="pro-title-glow" style="font-size: 22px; margin: 0;" data-i18n="feedback_title">آراء المجتمع</h3>
-                </div>
-                <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; font-weight: 600;" data-i18n="feedback_desc">
-                    مساحتك لمشاركة الأفكار والمقترحات حول اللعبة، وتقديم الملاحظات حول تجربتك في المجتمع، بما يسهم في تطوير المجتمع وتحسين تجربة اللاعبين.
-                </p>
-                <div class="feedback-btn-wrapper" id="feedback-wrapper">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfdTHwSEhAB_apQrXarWH9TswkuEPgkDVBt33ndhIB97sIwFg/viewform" target="_blank" rel="noopener noreferrer" class="fit-btn">
-                        <i class="fa-solid fa-paper-plane"></i> <span data-i18n="feedback_btn">تقديم الاقتراحات والملاحظات</span>
-                    </a>
-                </div>
+
             </div>
         </section>
 
@@ -1478,9 +1464,6 @@
                 be_leader_1: "يتم اختيار القادة بناءً على تفاعلهم الإيجابي ومشاركتهم الفعالة في المجتمع.",
                 be_leader_2: "يتم ترشيح المرشحين من قِبل القادة الحاليين ويجب الموافقة عليهم من قِبل مطور اللعبة.",
                 be_leader_note: "يتم تعيين قادة جدد عند الحاجة، بحد أقصى 4 قادة لكل خادم.",
-                feedback_title: "آراء المجتمع",
-                feedback_desc: "مساحتك لمشاركة الأفكار والمقترحات حول اللعبة، وتقديم الملاحظات حول تجربتك في المجتمع، بما يسهم في تطوير المجتمع وتحسين تجربة اللاعبين.",
-                feedback_btn: "تقديم الاقتراحات والملاحظات",
                 tips_title: "نصائح", tips_loading: "جاري تحميل النصيحة...",
                 weekly_showcase_title: "عناصر الألعاب الأسبوعية",
                 weekly_showcase_desc: "استكشف أحدث العناصر المتوفرة لهذا الأسبوع.",
