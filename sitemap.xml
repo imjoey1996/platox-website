@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://platoxar.com/en/home</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://platoxar.com/ar/home</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://platoxar.com/en/leaders</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://platoxar.com/ar/leaders</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://platoxar.com/en/explore</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://platoxar.com/ar/explore</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>
