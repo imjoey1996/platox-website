@@ -7,7 +7,43 @@
     
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://docs.google.com https://script.google.com https://script.googleusercontent.com https://api.ipify.org; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src https: 'self';">
     
-    <title>PlatoX | مجتمع اللاعبين العرب</title>
+    <!-- SEO & Meta Tags -->
+    <title>PlatoX Hub | Plato Community News, Leaders &amp; Tools</title>
+    <meta name="description" content="PlatoX Hub is a trusted Plato community portal featuring the latest Plato news, server leaders, weekly game items, Coins-to-Pips calculator, guidelines, and support. مجتمع بلاتو العربي لأحدث الأخبار والقادة والأدوات.">
+    <meta name="keywords" content="PlatoX, Plato app, Plato game, Plato leaders, Plato coins to pips calculator, Plato news, Plato Arabic community, بلاتو, قادة بلاتو, حاسبة بلاتو, مجتمع بلاتو">
+    <meta name="author" content="YYY">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical & Languages -->
+    <link rel="canonical" href="https://platoxar.com/en/home">
+    <link rel="alternate" hreflang="en" href="https://platoxar.com/en/home">
+    <link rel="alternate" hreflang="ar" href="https://platoxar.com/ar/home">
+    <link rel="alternate" hreflang="x-default" href="https://platoxar.com/en/home">
+
+    <!-- Open Graph (Discord / Instagram / WhatsApp Preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PlatoX Hub">
+    <meta property="og:url" content="https://platoxar.com/en/home">
+    <meta property="og:title" content="PlatoX Hub | News, Leaders &amp; Tools">
+    <meta property="og:description" content="Latest Plato news, global &amp; Arabic leaders, weekly items, smart Coins/Pips calculator, and community support.">
+    <meta property="og:image" content="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PlatoX Hub | News, Leaders &amp; Tools">
+    <meta name="twitter:description" content="Latest Plato news, global &amp; Arabic leaders, weekly items, smart Coins/Pips calculator, and community support.">
+    <meta name="twitter:image" content="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
+
+    <!-- Google Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PlatoX Hub",
+      "alternateName": "PlatoX",
+      "url": "https://platoxar.com/"
+    }
+    </script>
     
     <link rel="icon" type="image/png" href="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
     <link rel="apple-touch-icon" href="https://i.postimg.cc/QMQvLxwQ/IMG-2335.png">
@@ -464,6 +500,60 @@
         [data-theme="light"] .calc-input-wrapper input:focus { background: rgba(0,0,0,0.05); border-color: var(--primary); }
         [data-theme="light"] .calc-input-wrapper input::placeholder { color: rgba(0,0,0,0.3); }
 
+        /* Skeleton Loaders */
+        @keyframes skeletonPulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skel {
+            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.11) 50%, rgba(255,255,255,0.04) 75%);
+            background-size: 200% 100%;
+            animation: skeletonPulse 1.5s infinite linear;
+            border-radius: 8px;
+        }
+        [data-theme="light"] .skel {
+            background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.12) 50%, rgba(0,0,0,0.05) 75%);
+            background-size: 200% 100%;
+        }
+        .skel-circle { border-radius: 50%; flex-shrink: 0; }
+        .skel-line { height: 12px; width: 100%; }
+        .skel-title { height: 18px; width: 60%; }
+
+        /* Minimal Footer */
+        .site-footer {
+            width: 100%;
+            max-width: 700px;
+            margin: 25px auto 10px;
+            padding: 18px 20px 5px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+        .site-footer .footer-leader {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .site-footer .leader-tag {
+            color: var(--primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--text-glow-x);
+        }
+        .site-footer .footer-copy {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 11.5px;
+            opacity: 0.65;
+            letter-spacing: 0.8px;
+        }
+
         @media (max-width: 600px) {
             .main-lang-switch { margin-top: calc(85px + env(safe-area-inset-top)); margin-bottom: 10px; } 
             .main-lang-switch .lang-btn { padding: 6px 15px; }
@@ -848,7 +938,7 @@
             <h2 class="section-title" data-i18n="weekly_showcase_title">عناصر الألعاب الأسبوعية</h2>
             <div class="glass-panel" style="width: 100%; max-width: 750px; padding: 30px 20px; border-radius: 16px; display: flex; flex-direction: column; align-items: center;">
                 <p class="glass-desc-text" style="font-weight: 600; text-align: center; margin-bottom: 20px;" data-i18n="weekly_showcase_desc">
-                    استكشف احدث العناصر المتوفرة لهذا الاسبوع.
+                    استكشف أحدث العناصر المتوفرة لهذا الأسبوع.
                 </p>
                 <h3 id="weekly-week-name" class="num-font pro-title-glow" style="text-align: center; margin-bottom: 15px; display: none;"></h3>
                 <div class="video-glow-box" style="margin-bottom: 0;">
@@ -909,7 +999,7 @@
         <div class="cyber-divider"><div class="center-node"></div></div>
 
         <section id="accounts">
-            <h2 class="section-title" data-i18n="players_title">اللاعبين الاقدم</h2>
+            <h2 class="section-title" data-i18n="players_title">أقدم اللاعبين</h2>
             <div class="premium-list" id="oldest-players-container"></div>
             <button type="button" class="cancel-btn" id="show-more-players" onclick="togglePlayersList()" style="margin-top: 15px; display: none; width: auto; padding: 8px 20px;">
                 <span data-i18n="show_more">عرض المزيد</span> <i class="fa-solid fa-chevron-down"></i>
@@ -927,6 +1017,14 @@
         </section>
 
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-leader">
+            <span data-i18n="footer_supported">مدعوم من القائد</span>
+            <span class="leader-tag">YYY</span>
+        </div>
+        <div class="footer-copy" dir="ltr">&copy; 2026 PlatoX Hub &bull; All Rights Reserved</div>
+    </footer>
 
     <nav class="bottom-nav-bar" dir="ltr">
         <div class="bottom-nav-item active" onclick="switchView('home', this)" id="nav-btn-home">
@@ -1363,7 +1461,7 @@
                 pull_refresh: "جاري التحديث...", menu_guidelines: "القوانين",
                 about_site_title: "نبذة عن الموقع",
                 about_site_desc: "مجتمع موثوق يُبقي اللاعبين على اطلاع وتواصل، ويوفر لهم الدعم من خلال أحدث أخبار بلاتو، الإرشادات المفيدة، موارد الإبلاغ، وكل ما يهم المجتمع.",
-                leaders_title: "القادة العرب", global_leaders_title: "قادة السيرفرات العالمية", news_board_title: "لوحة أخبار المجتمع", players_title: "اللاعبين الاقدم",
+                leaders_title: "القادة العرب", global_leaders_title: "قادة السيرفرات العالمية", news_board_title: "لوحة أخبار المجتمع", players_title: "أقدم اللاعبين",
                 staff_title: "فريق X على الديسكورد",
                 staff_help_btn: "تحتاج مساعدة؟ اضغط هنا للتواصل مع الطاقم",
                 bug_title: "تقديم بلاغ", bug_email_heading: "الإبلاغ المباشر عبر البريد", bug_email_desc: "إذا واجهتك أي ثغرة أو مشكلة تقنية، يمكنك مراسلتنا مباشرة عبر البريد الإلكتروني أدناه مع ذكر يوزرك ووصف المشكلة.", copy_btn: "نسخ", send_email_btn: "إرسال بريد إلكتروني",
@@ -1385,7 +1483,7 @@
                 feedback_btn: "تقديم الاقتراحات والملاحظات",
                 tips_title: "نصائح", tips_loading: "جاري تحميل النصيحة...",
                 weekly_showcase_title: "عناصر الألعاب الأسبوعية",
-                weekly_showcase_desc: "استكشف احدث العناصر المتوفرة لهذا الاسبوع.",
+                weekly_showcase_desc: "استكشف أحدث العناصر المتوفرة لهذا الأسبوع.",
                 news_newer: "الأحدث", news_older: "الأقدم",
                 discord_more: "للمزيد من الأخبار انضموا إلى الديسكورد",
                 th_player: "اللاعب", th_days: "يوم", show_more: "عرض المزيد", show_less: "إخفاء",
@@ -1420,7 +1518,8 @@
                 placeholderPips: "أدخل عدد البيبس...",
                 resultTitle: "القيمة التقديرية العادلة",
                 currCoins: "COINS", 
-                currPips: "PIPS"
+                currPips: "PIPS",
+                footer_supported: "مدعوم من القائد"
             },
             en: {
                 nav_home: "Home", nav_leaders: "About Leaders", nav_leaderboard: "Explore",
@@ -1484,13 +1583,17 @@
                 placeholderPips: "Enter Pips...",
                 resultTitle: "ESTIMATED VALUE",
                 currCoins: "COINS",
-                currPips: "PIPS"
+                currPips: "PIPS",
+                footer_supported: "Supported by Leader"
             }
         };
 
         function changeLang(lang, updateUrl = true) {
             document.documentElement.setAttribute('lang', lang); 
             document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.title = lang === 'ar' 
+                ? 'PlatoX | مجتمع لاعبي بلاتو العرب' 
+                : 'PlatoX Hub | News, Leaders & Tools';
             
             document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');
@@ -2093,15 +2196,56 @@
                 nSlider.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - nSlider.offsetLeft; const walk = (x - startX) * 2; nSlider.scrollLeft = sLeft - walk; });
             }
 
-            const currentLang = document.documentElement.getAttribute('lang') || 'en';
-            const loadMsg = currentLang === 'ar' ? 'جاري التحديث...' : 'Updating...';
-            const loaderHTML = `<div style="grid-column: 1 / -1; width:100%; text-align:center; padding: 40px 20px; color: var(--primary);"><i class="fa-solid fa-circle-notch fa-spin" style="font-size:32px; margin-bottom:12px; filter: drop-shadow(0 0 10px var(--btn-active-glow));"></i><br><span data-i18n="pull_refresh" style="font-weight:900; font-size:15px; font-family: 'Cairo', 'Rajdhani', sans-serif; opacity: 0.8;">${loadMsg}</span></div>`;
+            const newsSkeleton = `
+                <div class="news-slide-card glass-panel" style="gap: 14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--glass-border);">
+                        <div class="skel" style="width:90px; height:26px;"></div>
+                        <div class="skel" style="width:70px; height:14px;"></div>
+                    </div>
+                    <div class="skel skel-title" style="width:75%; margin-top:6px;"></div>
+                    <div class="skel skel-line"></div>
+                    <div class="skel skel-line" style="width:85%;"></div>
+                    <div class="skel skel-line" style="width:60%;"></div>
+                </div>`;
 
-            document.getElementById('newsSlider').innerHTML = loaderHTML;
-            document.getElementById('arabic-leaders-grid').innerHTML = loaderHTML;
-            document.getElementById('global-leaders-grid').innerHTML = loaderHTML;
-            document.getElementById('discord-staff-grid').innerHTML = loaderHTML;
-            document.getElementById('oldest-players-container').innerHTML = loaderHTML;
+            const leaderCardSkeleton = `
+                <div class="card glass-panel" style="gap: 12px;">
+                    <div class="skel skel-circle" style="width:85px; height:85px;"></div>
+                    <div class="skel" style="width:110px; height:18px;"></div>
+                    <div class="skel skel-line" style="width:80%;"></div>
+                    <div class="skel" style="width:95px; height:22px; margin-top:auto;"></div>
+                </div>`;
+
+            const globalLeaderSkeleton = `
+                <div class="global-leader glass-panel" style="gap: 10px;">
+                    <div class="skel skel-circle" style="width:65px; height:65px;"></div>
+                    <div class="skel" style="width:85px; height:16px;"></div>
+                    <div class="skel skel-line" style="width:70%;"></div>
+                </div>`;
+
+            const staffSkeleton = `
+                <div class="staff-card glass-panel">
+                    <div class="skel skel-circle" style="width:52px; height:52px;"></div>
+                    <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+                        <div class="skel" style="width:55%; height:15px;"></div>
+                        <div class="skel" style="width:80%; height:11px;"></div>
+                        <div class="skel" style="width:45%; height:11px;"></div>
+                    </div>
+                </div>`;
+
+            const playerRowSkeleton = `
+                <div class="list-row glass-panel">
+                    <div class="skel" style="width:28px; height:20px;"></div>
+                    <div class="skel skel-circle" style="width:35px; height:35px;"></div>
+                    <div class="skel" style="flex:1; max-width:140px; height:15px;"></div>
+                    <div class="skel" style="width:60px; height:16px; margin-inline-start:auto;"></div>
+                </div>`;
+
+            document.getElementById('newsSlider').innerHTML = newsSkeleton;
+            document.getElementById('arabic-leaders-grid').innerHTML = leaderCardSkeleton.repeat(3);
+            document.getElementById('global-leaders-grid').innerHTML = globalLeaderSkeleton.repeat(4);
+            document.getElementById('discord-staff-grid').innerHTML = staffSkeleton.repeat(2);
+            document.getElementById('oldest-players-container').innerHTML = playerRowSkeleton.repeat(3);
 
             loadDynamicData();
 
