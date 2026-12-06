@@ -471,6 +471,11 @@
             font-size: 22px; font-weight: 900; outline: none; transition: 0.3s;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
         }
+        .calc-input-wrapper input.input-coins { color: #fdd74e; }
+        .calc-input-wrapper input.input-pips { color: #3b82f6; }
+        [data-theme="light"] .calc-input-wrapper input.input-coins { color: #c28e00; }
+        [data-theme="light"] .calc-input-wrapper input.input-pips { color: #2563eb; }
+
         html[dir="rtl"] .calc-input-wrapper input { padding: 15px 15px 15px 45px; text-align: right; }
         html[dir="ltr"] .calc-input-wrapper input { padding: 15px 45px 15px 15px; text-align: left; }
         
@@ -488,7 +493,7 @@
         
         html[dir="rtl"] .calc-input-wrapper i, html[dir="rtl"] .calc-input-wrapper img.custom-input-icon { left: 15px; right: auto; }
         html[dir="ltr"] .calc-input-wrapper i, html[dir="ltr"] .calc-input-wrapper img.custom-input-icon { right: 15px; left: auto; }
-        [data-theme="light"] .calc-input-wrapper input { background: rgba(0,0,0,0.02); color: var(--text-main); box-shadow: inset 0 0 5px rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); }
+        [data-theme="light"] .calc-input-wrapper input { background: rgba(0,0,0,0.02); box-shadow: inset 0 0 5px rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); }
         [data-theme="light"] .calc-input-wrapper input:focus { background: rgba(0,0,0,0.05); border-color: var(--primary); }
         [data-theme="light"] .calc-input-wrapper input::placeholder { color: rgba(0,0,0,0.3); }
 
@@ -501,7 +506,6 @@
         .calc-preset-btn {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--glass-border);
-            color: var(--text-main);
             border-radius: 10px;
             padding: 9px 6px;
             font-family: 'Rajdhani', sans-serif;
@@ -511,15 +515,38 @@
             transition: all 0.2s ease;
             text-align: center;
         }
-        .calc-preset-btn:hover, .calc-preset-btn:active {
-            background: var(--primary);
-            color: var(--bg-main);
-            border-color: var(--primary);
-            box-shadow: 0 0 12px var(--btn-active-glow);
+        .calc-preset-btn.preset-coins {
+            color: #fdd74e;
+            border-color: rgba(253, 215, 78, 0.25);
+        }
+        .calc-preset-btn.preset-coins:hover, .calc-preset-btn.preset-coins:active {
+            background: #fdd74e;
+            color: #050505;
+            border-color: #fdd74e;
+            box-shadow: 0 0 14px rgba(253, 215, 78, 0.4);
+            transform: scale(0.97);
+        }
+        .calc-preset-btn.preset-pips {
+            color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        .calc-preset-btn.preset-pips:hover, .calc-preset-btn.preset-pips:active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
             transform: scale(0.97);
         }
         [data-theme="light"] .calc-preset-btn {
             background: rgba(0, 0, 0, 0.04);
+        }
+        [data-theme="light"] .calc-preset-btn.preset-coins {
+            color: #c28e00;
+            border-color: rgba(194, 142, 0, 0.35);
+        }
+        [data-theme="light"] .calc-preset-btn.preset-pips {
+            color: #2563eb;
+            border-color: rgba(37, 99, 235, 0.35);
         }
 
         @keyframes skeletonPulse {
@@ -973,7 +1000,7 @@
                 </div>
 
                 <div class="calc-input-wrapper">
-                    <input type="text" inputmode="numeric" id="calcInput" class="num-font" placeholder="أدخل عدد الكوينز..." oninput="handleCalcInput(event)">
+                    <input type="text" inputmode="numeric" id="calcInput" class="num-font input-coins" placeholder="أدخل عدد الكوينز..." oninput="handleCalcInput(event)">
                     <img src="https://i.postimg.cc/BvWmQBsP/IMG-0571.png" id="calcInputIcon" class="custom-input-icon" alt="icon">
                 </div>
 
@@ -2059,8 +2086,9 @@
             const container = document.getElementById('calcPresets');
             if (!container) return;
             const list = calcPresetsData[calcMode] || [];
+            const modeClass = calcMode === 'coins' ? 'preset-coins' : 'preset-pips';
             container.innerHTML = list.map(val =>
-                `<button type="button" class="calc-preset-btn" onclick="applyCalcPreset(${val})">${val.toLocaleString('en-US')}</button>`
+                `<button type="button" class="calc-preset-btn ${modeClass}" onclick="applyCalcPreset(${val})">${val.toLocaleString('en-US')}</button>`
             ).join('');
         }
 
@@ -2090,6 +2118,8 @@
                 btnPips.style.background = 'transparent';
                 btnPips.style.color = 'var(--text-muted)';
                 
+                input.classList.add('input-coins');
+                input.classList.remove('input-pips');
                 input.placeholder = t.placeholderCoins;
                 icon.src = 'https://i.postimg.cc/BvWmQBsP/IMG-0571.png';
                 resultCurr.innerText = t.currPips;
@@ -2101,6 +2131,8 @@
                 btnCoins.style.background = 'transparent';
                 btnCoins.style.color = 'var(--text-muted)';
                 
+                input.classList.add('input-pips');
+                input.classList.remove('input-coins');
                 input.placeholder = t.placeholderPips;
                 icon.src = 'https://i.postimg.cc/d0847Zt7/IMG-0569.png';
                 resultCurr.innerText = t.currCoins;
