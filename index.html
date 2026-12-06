@@ -109,7 +109,7 @@
 
         ::selection { background: var(--primary); color: var(--bg-main); text-shadow: none; }
 
-        button, a, input, textarea, .slider-controls, .nav-btn, .nav-label, .arrow-icon, .bottom-nav-item, .lang-btn, .fit-btn, .submit-btn, .cancel-btn, .staff-tab-btn {
+        button, a, input, textarea, .slider-controls, .nav-btn, .nav-label, .arrow-icon, .bottom-nav-item, .lang-btn, .fit-btn, .submit-btn, .cancel-btn, .staff-tab-btn, .calc-preset-btn {
             touch-action: manipulation !important; user-select: none; -webkit-user-select: none;
         }
         
@@ -491,6 +491,36 @@
         [data-theme="light"] .calc-input-wrapper input { background: rgba(0,0,0,0.02); color: var(--text-main); box-shadow: inset 0 0 5px rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); }
         [data-theme="light"] .calc-input-wrapper input:focus { background: rgba(0,0,0,0.05); border-color: var(--primary); }
         [data-theme="light"] .calc-input-wrapper input::placeholder { color: rgba(0,0,0,0.3); }
+
+        .calc-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        .calc-preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        .calc-preset-btn:hover, .calc-preset-btn:active {
+            background: var(--primary);
+            color: var(--bg-main);
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--btn-active-glow);
+            transform: scale(0.97);
+        }
+        [data-theme="light"] .calc-preset-btn {
+            background: rgba(0, 0, 0, 0.04);
+        }
 
         @keyframes skeletonPulse {
             0% { background-position: 200% 0; }
@@ -880,7 +910,6 @@
                     <i class="fa-solid fa-circle-info custom-warning-glow" style="font-size: 24px; flex-shrink: 0;"></i>
                     <span data-i18n="be_leader_note" style="font-weight: 600;">يتم تعيين قادة جدد عند الحاجة، بحد أقصى 4 قادة لكل خادم.</span>
                 </div>
-
             </div>
         </section>
 
@@ -935,10 +964,10 @@
             <div class="glass-panel calc-wrapper" style="width: 100%; max-width: 550px; padding: 25px; border-radius: 16px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
                 
                 <div class="calc-toggle" style="display: flex; background: rgba(0,0,0,0.4); border-radius: 12px; border: 1px solid var(--glass-border); padding: 4px;">
-                    <button class="calc-mode-btn active" id="btnModeCoins" onclick="setCalcMode('coins')" style="flex: 1; padding: 10px; border: none; background: rgba(255,255,255,0.1); border-radius: 8px; color: var(--primary); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
+                    <button type="button" class="calc-mode-btn active" id="btnModeCoins" onclick="setCalcMode('coins')" style="flex: 1; padding: 10px; border: none; background: rgba(255,255,255,0.1); border-radius: 8px; color: var(--primary); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
                         <img src="https://i.postimg.cc/BvWmQBsP/IMG-0571.png" alt="Coins" class="custom-calc-icon"> <span data-i18n="tabCoins">كوينز</span>
                     </button>
-                    <button class="calc-mode-btn" id="btnModePips" onclick="setCalcMode('pips')" style="flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; color: var(--text-muted); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                    <button type="button" class="calc-mode-btn" id="btnModePips" onclick="setCalcMode('pips')" style="flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px; color: var(--text-muted); font-weight: 900; font-family: inherit; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 8px;">
                         <img src="https://i.postimg.cc/d0847Zt7/IMG-0569.png" alt="Pips" class="custom-calc-icon"> <span data-i18n="tabPips">بيبس</span>
                     </button>
                 </div>
@@ -947,6 +976,8 @@
                     <input type="text" inputmode="numeric" id="calcInput" class="num-font" placeholder="أدخل عدد الكوينز..." oninput="handleCalcInput(event)">
                     <img src="https://i.postimg.cc/BvWmQBsP/IMG-0571.png" id="calcInputIcon" class="custom-input-icon" alt="icon">
                 </div>
+
+                <div class="calc-presets" id="calcPresets" dir="ltr"></div>
 
                 <div class="calc-display" style="background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); border: 1px solid var(--glass-border); border-radius: 14px; padding: 25px 15px; text-align: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.4); min-height: 130px; display: flex; flex-direction: column; justify-content: center;">
                     <div class="calc-label" data-i18n="resultTitle" style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px;">القيمة التقديرية العادلة</div>
@@ -1518,9 +1549,6 @@
                 be_leader_1: "Leaders are chosen based on their positive engagement and active involvement in the community.",
                 be_leader_2: "Candidates are nominated by current Leaders and must be approved by the game developer.",
                 be_leader_note: "New Leaders are appointed when needed, with a maximum of 4 Leaders per server.",
-                feedback_title: "Community Feedback",
-                feedback_desc: "A place to share your ideas and suggestions about the game, give feedback on your experience in the community, and help make the community a better place for everyone.",
-                feedback_btn: "Submit Feedback & Ideas",
                 tips_title: "Tips", tips_loading: "Loading tip...",
                 weekly_showcase_title: "WEEKLY GAME ITEMS",
                 weekly_showcase_desc: "Explore the latest items available this week.",
@@ -2022,6 +2050,27 @@
         let calcMode = 'coins'; 
         let calcAnimationReq;
 
+        const calcPresetsData = {
+            coins: [1000, 5500, 12500, 35000, 85000, 200000],
+            pips: [10, 50, 100, 250, 500, 1000]
+        };
+
+        function renderCalcPresets() {
+            const container = document.getElementById('calcPresets');
+            if (!container) return;
+            const list = calcPresetsData[calcMode] || [];
+            container.innerHTML = list.map(val =>
+                `<button type="button" class="calc-preset-btn" onclick="applyCalcPreset(${val})">${val.toLocaleString('en-US')}</button>`
+            ).join('');
+        }
+
+        function applyCalcPreset(val) {
+            const input = document.getElementById('calcInput');
+            if (!input) return;
+            input.value = val.toLocaleString('en-US');
+            runCalculation();
+        }
+
         function setCalcMode(mode) {
             calcMode = mode;
             const currentLang = document.documentElement.getAttribute('lang') || 'en';
@@ -2058,6 +2107,7 @@
             }
             
             input.value = ''; 
+            renderCalcPresets();
             runCalculation();
         }
 
@@ -2219,6 +2269,7 @@
             document.getElementById('discord-staff-grid').innerHTML = staffSkeleton.repeat(2);
             document.getElementById('oldest-players-container').innerHTML = playerRowSkeleton.repeat(3);
 
+            renderCalcPresets();
             loadDynamicData();
 
             const pathSegments = window.location.pathname.split('/').filter(Boolean);
