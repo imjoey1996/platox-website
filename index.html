@@ -567,40 +567,6 @@
         .skel-line { height: 12px; width: 100%; }
         .skel-title { height: 18px; width: 60%; }
 
-        .site-footer {
-            width: 100%;
-            max-width: 700px;
-            margin: 25px auto 10px;
-            padding: 18px 20px 5px;
-            border-top: 1px solid var(--glass-border);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-muted);
-            font-size: 12.5px;
-            font-weight: 600;
-        }
-        .site-footer .footer-leader {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .site-footer .leader-tag {
-            color: var(--primary);
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px var(--text-glow-x);
-        }
-        .site-footer .footer-copy {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 11.5px;
-            opacity: 0.65;
-            letter-spacing: 0.8px;
-        }
-
         @media (max-width: 600px) {
             .main-lang-switch { margin-top: calc(85px + env(safe-area-inset-top)); margin-bottom: 10px; } 
             .main-lang-switch .lang-btn { padding: 6px 15px; }
@@ -1053,14 +1019,6 @@
         </section>
 
     </main>
-
-    <footer class="site-footer">
-        <div class="footer-leader">
-            <span data-i18n="footer_supported">مدعوم من القائد</span>
-            <span class="leader-tag">YYY</span>
-        </div>
-        <div class="footer-copy" dir="ltr">&copy; 2026 PlatoX Hub &bull; All Rights Reserved</div>
-    </footer>
 
     <nav class="bottom-nav-bar" dir="ltr">
         <div class="bottom-nav-item active" onclick="switchView('home', this)" id="nav-btn-home">
@@ -1552,7 +1510,6 @@
                 resultTitle: "القيمة التقديرية العادلة",
                 currCoins: "COINS", 
                 currPips: "PIPS",
-                footer_supported: "مدعوم من القائد"
             },
             en: {
                 nav_home: "Home", nav_leaders: "About Leaders", nav_leaderboard: "Explore",
@@ -1614,7 +1571,6 @@
                 resultTitle: "ESTIMATED VALUE",
                 currCoins: "COINS",
                 currPips: "PIPS",
-                footer_supported: "Supported by Leader"
             }
         };
 
